@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾光 · AI 日报 | @@date@@</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px max(5vw,18px) 60px;max-width:1150px;color:#172f31;background:#faf9f4;font:16px/1.65 system-ui,"PingFang SC",sans-serif}header,nav,section{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:2px solid;padding-bottom:14px;font-weight:700;letter-spacing:1px}b{color:#bd4326}h1{font: bold clamp(38px,6vw,68px)/1.2 Georgia,"Songti SC",serif;margin:32px 0 10px}p,span,small,footer{font-size:14px;color:#566b69}section{align-items:baseline}nav{justify-content:flex-start;gap:5px;padding:15px 0;border-bottom:1px solid #a5b2aa}button,input{background:none;border:0;border-radius:6px;font:inherit;padding:7px 12px;color:inherit}button,summary{cursor:pointer}button:hover{background:#e6ece4}button[aria-pressed=true]{background:#184944;color:white}input{margin-left:auto;border:1px solid #abbab1;width:180px}main{counter-reset:n}article{padding:21px 30px 21px 63px;position:relative;border-bottom:1px solid #d6ded7;counter-increment:n}article:before{content:counter(n,decimal-leading-zero);position:absolute;left:0;font:italic 28px Georgia;color:#b34a31}a{display:block;text-decoration:none;color:inherit;font-weight:650;font-size:20px;line-height:1.5;margin:4px 0;overflow-wrap:anywhere}a:hover{color:#b34a31}small{display:block;overflow-wrap:anywhere}details,footer{margin-top:26px}ul{columns:2;padding-left:20px}summary{font-weight:bold}@media(max-width:720px){input{width:100%;margin-top:8px}button{font-size:14px;padding:6px}article{padding:16px 0 16px 39px}article:before{font-size:21px}a{font-size:18px}ul{columns:1}section{gap:0}p{margin:6px 0}header{font-size:13px}}
+</style>
+<header><div><b>✳</b> 拾光　AI DAILY</div><time>@@date@@</time></header>
+<section><h1>AI 日报<b>。</b></h1><p>北京时间 @@clock@@ 更新　·　共 @@count@@ 条</p></section>
+<p>过去 24 小时的发布与报道，附本次抓取的 GitHub 热榜。点击标题阅读原文。</p>
+<nav><button data-g="all" aria-pressed="true">全部</button>@@tabs@@<input type="search" aria-label="搜索标题或来源" placeholder="搜索标题或来源"></nav>
+<main>@@cards@@</main><p hidden id="empty" role="status">当前筛选下暂无条目，试试其他栏目或关键词。</p>
+<details><summary>查看 10 个来源的收录情况</summary><ul>@@health@@</ul>
+<p>量子位和机器之心经 Google 新闻索引，Hacker News 经 HNRSS。每个来源最多选取 6 条。0 条表示读取成功，筛选后没有入选内容。只有日期的公告按当日零点估算。热榜不代表新发布。</p></details>
+<footer>英文标题译文仅供参考，社区观点请以原文为准。时间为本版生成时间。</footer>
+<script>
+const q=document.querySelector('input'),buttons=document.querySelectorAll('button');let group='all';
+function filter(){
+ let n=0;
+ for(const a of document.querySelectorAll('article')){
+ a.hidden=(group!=='all'&&a.dataset.g!==group)||!a.textContent.toLowerCase().includes(q.value.trim().toLowerCase());
+ if(!a.hidden)n++;
+ }
+ document.getElementById('empty').hidden=n>0;
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.g===group))
+}
+for(const b of buttons)b.onclick=()=>{group=b.dataset.g;filter()};
+q.oninput=filter;filter()
+</script></html>
