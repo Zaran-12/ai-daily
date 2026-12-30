@@ -1,0 +1,53 @@
+name: AI Daily
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 0,6,12,18 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: daily
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m unittest
+      - uses: actions/cache@v5
+        with:
+          path: ~/.cache/huggingface/hub
+          key: marian-zh-dcdcca7
+      - name: 生成中文日报
+        run: |
+          if pip install 'torch==2.9.1' --index-url https://download.pytorch.org/whl/cpu && pip install 'transformers==4.57.3' sentencepiece sacremoses && python daily.py --translate; then
+            echo "已生成中文版"
+          else
+            echo "::warning::构建重试，未翻译内容将保留原文"
+            python daily.py
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: publish
